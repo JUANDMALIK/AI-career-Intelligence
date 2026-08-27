@@ -467,7 +467,7 @@ const clearResumeBuilder = () => {
 
   useEffect(() => {
     fetch(
-      "http://localhost:5000/api/health"
+      "https://ai-career-intelligence-whp5.onrender.com/api/health"
     )
       .then((response) => {
         if (!response.ok) {
@@ -948,7 +948,7 @@ const clearResumeBuilder = () => {
       try {
         const uploadResponse =
           await fetch(
-            "http://localhost:5000/api/resume/upload",
+            "https://ai-career-intelligence-whp5.onrender.com/api/resume/upload",
             {
               method: "POST",
               body: formData,
@@ -988,7 +988,7 @@ const clearResumeBuilder = () => {
 
         const analysisResponse =
           await fetch(
-            "http://localhost:5000/api/analysis/analyze",
+            "https://ai-career-intelligence-whp5.onrender.com/api/analysis/analyze",
             {
               method: "POST",
               headers: {
