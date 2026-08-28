@@ -2524,3 +2524,99 @@ nav {
     width: 100%;
   }
 }
+/* =========================================================
+   MOBILE SIDEBAR FIX
+========================================================= */
+
+.mobile-menu-btn {
+  display: none;
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+@media (max-width: 650px) {
+
+  /* Hide sidebar by default on mobile */
+  .sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: -270px !important;
+
+    width: 250px !important;
+    min-width: 250px !important;
+    height: 100vh !important;
+
+    z-index: 2000 !important;
+
+    transition: left 0.3s ease !important;
+  }
+
+  /* Open sidebar */
+  .sidebar.open {
+    left: 0 !important;
+  }
+
+  /* Mobile menu button */
+  .mobile-menu-btn {
+    display: flex !important;
+
+    position: fixed !important;
+    top: 15px !important;
+    left: 15px !important;
+
+    width: 44px !important;
+    height: 44px !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 0 !important;
+
+    border: 1px solid #293550 !important;
+    border-radius: 10px !important;
+
+    background: #111827 !important;
+    color: #ffffff !important;
+
+    font-size: 22px !important;
+    line-height: 1 !important;
+
+    z-index: 1500 !important;
+
+    box-shadow:
+      0 8px 25px rgba(0, 0, 0, 0.25) !important;
+  }
+
+  /* Dark overlay behind sidebar */
+  .sidebar-overlay {
+    display: block !important;
+
+    position: fixed !important;
+    inset: 0 !important;
+
+    background: rgba(0, 0, 0, 0.55) !important;
+
+    z-index: 1900 !important;
+  }
+
+  /* Main content fills mobile screen */
+  .main {
+    width: 100% !important;
+    margin-left: 0 !important;
+
+    padding: 70px 18px 18px !important;
+  }
+
+  /* Prevent horizontal overflow */
+  .app {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}

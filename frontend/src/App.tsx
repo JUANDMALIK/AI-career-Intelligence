@@ -44,6 +44,9 @@ function App() {
   const [activeTab, setActiveTab] =
     useState("Dashboard");
 
+  const [sidebarOpen, setSidebarOpen] =
+    useState(false);
+
   const [backendStatus, setBackendStatus] =
     useState("");
 
@@ -3879,7 +3882,7 @@ const clearResumeBuilder = () => {
 
       {/* SIDEBAR */}
 
-      <aside className="sidebar">
+      <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
 
         <div className="logo">
           <div className="logo-icon">
@@ -3908,11 +3911,10 @@ const clearResumeBuilder = () => {
                     ? "active"
                     : ""
                 }`}
-                onClick={() =>
-                  setActiveTab(
-                    item
-                  )
-                }
+                onClick={() => {
+                  setActiveTab(item);
+                  setSidebarOpen(false);
+                }}
               >
                 {item}
               </button>
@@ -3935,6 +3937,23 @@ const clearResumeBuilder = () => {
       {/* MAIN */}
 
       <main className="main">
+
+        <button
+          type="button"
+          className="mobile-menu-btn"
+          onClick={() => setSidebarOpen(true)}
+          aria-label="Open menu"
+        >
+          ☰
+        </button>
+
+        {sidebarOpen && (
+          <div
+            className="sidebar-overlay"
+            onClick={() => setSidebarOpen(false)}
+            aria-hidden="true"
+          />
+        )}
 
         {activeTab ===
           "Dashboard" &&
